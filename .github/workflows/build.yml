@@ -16,6 +16,12 @@ jobs:
         with:
           channel: stable
       - run: flutter create --project-name tutor_routine_manager --platforms android .
+            - name: Force compileSdk 36 for all plugins
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/sdk.gradle <<'EOF'
+          allprojects { afterEvaluate { p -> if (p.hasProperty('android')) { p.android.compileSdkVersion 36 } } }
+          EOF
       - name: Allow WhatsApp links
         run: sed -i 's#<queries>#<queries><intent><action android:name="android.intent.action.VIEW"/><data android:scheme="https"/></intent>#' android/app/src/main/AndroidManifest.xml
       - run: flutter pub get
